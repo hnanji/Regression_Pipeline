@@ -1,0 +1,40 @@
+name: Train ML Pipeline
+
+on:
+  push:  # Trigger on code push to any branch
+
+jobs:
+  train_and_deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v2  # Checkout code from repository
+
+      # Login to Azure (replace with your credentials)
+      - name: Login to Azure
+        uses: Azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          client-secret: ${{ secrets.AZURE_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+
+      - name: Install Azure CLI
+        uses: Azure/setup-cli@v2
+
+      - name: Install Azure ML CLI
+        run: |
+          az extension add -n ml
+
+      - name: Run Azure ML pipeline
+        run: |
+          az ml workspace list
+          # Assuming your workspace name is "myamlworkspace"
+          # and resource group is "myresourcegroup"
+          az ml job create \
+            -n train_pipeline \
+            -f train_pipeline.yaml \
+            -w ML-Group0-WS \
+            -g ML-Group0
+
+      # Additional steps for model registration with Azure ML can be added here
