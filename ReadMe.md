@@ -1,0 +1,1 @@
+This pipeline that downloads the Iris dataset and trains a simple Logistic Regression model. The pipeline will be triggered automatically upon code changes using Github Actions a Git repository hosted on GitHub.
